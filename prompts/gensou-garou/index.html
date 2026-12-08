@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>幻想画廊 -墨華繚乱-｜AI LAB Mezi.</title>
+<meta name="description" content="描かれた世界が、現実に咲き出す。幻想画廊 -墨華繚乱- のプロンプト配布ページです。">
+<style>
+:root{
+--text:#fff; --muted:rgba(255,255,255,.72); --faint:rgba(255,255,255,.55);
+--glass:rgba(255,255,255,.09); --glass-strong:rgba(255,255,255,.14);
+--stroke:rgba(255,255,255,.22); --crimson:#ff2d55; --gold:#ffb340;
+}
+*{box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent;}
+html{scroll-behavior:smooth;}
+body{
+min-height:100svh; color:var(--text); overflow-x:hidden;
+font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Hiragino Sans","Noto Sans JP",sans-serif;
+line-height:1.65; padding:28px 18px calc(48px + env(safe-area-inset-bottom));
+background:#0b0a14;
+}
+.bg{position:fixed; inset:-20%; z-index:-1; pointer-events:none;
+background:
+radial-gradient(42% 34% at 82% 8%, rgba(255,45,85,.55), transparent 70%),
+radial-gradient(38% 30% at 12% 22%, rgba(255,179,64,.34), transparent 70%),
+radial-gradient(52% 42% at 50% 88%, rgba(94,58,210,.5), transparent 72%),
+radial-gradient(34% 28% at 88% 66%, rgba(190,18,60,.38), transparent 70%),
+linear-gradient(160deg,#171126 0%,#0b0a14 48%,#1a0d18 100%);
+}
+@media (prefers-reduced-motion: no-preference){
+.bg{animation:drift 26s ease-in-out infinite alternate;}
+@keyframes drift{from{transform:translate3d(-1.5%,-1%,0) scale(1);}to{transform:translate3d(1.5%,1.5%,0) scale(1.06);}}
+.rise{animation:rise 300ms ease-out both;}
+.rise.d1{animation-delay:100ms;} .rise.d2{animation-delay:200ms;} .rise.d3{animation-delay:300ms;}
+@keyframes rise{from{opacity:0; filter:blur(4px); transform:translateY(12px);}to{opacity:1; filter:blur(0); transform:translateY(0);}}
+}
+.wrap{max-width:640px; margin:0 auto;}
+.brand{display:flex; justify-content:center; margin-bottom:22px;}
+.brand span{
+font-size:13px; font-weight:600; letter-spacing:.22em; color:rgba(255,255,255,.9);
+padding:8px 18px 8px 20px; border-radius:999px;
+background:var(--glass); border:1px solid var(--stroke);
+-webkit-backdrop-filter:blur(20px) saturate(180%); backdrop-filter:blur(20px) saturate(180%);
+box-shadow:inset 0 1px 0 rgba(255,255,255,.35), 0 10px 30px rgba(0,0,0,.28);
+}
+h1{font-size:34px; font-weight:700; letter-spacing:-.01em; text-align:center; line-height:1.25; text-wrap:balance;}
+h1 .sub{display:block; font-size:19px; font-weight:600; letter-spacing:.34em; margin-top:6px;
+background:linear-gradient(92deg,#ffd9a0,#ff7a9c 55%,#ffb340);
+-webkit-background-clip:text; background-clip:text; color:transparent;}
+.lead{text-align:center; color:var(--muted); font-size:15px; margin:16px 0 26px;}
+.lead strong{color:#fff; font-weight:600;}
+.card{
+border-radius:28px; padding:24px 20px; margin-bottom:18px;
+background:var(--glass); border:1px solid var(--stroke);
+-webkit-backdrop-filter:blur(28px) saturate(180%); backdrop-filter:blur(28px) saturate(180%);
+box-shadow:inset 0 1px 0 rgba(255,255,255,.32), inset 0 -1px 0 rgba(255,255,255,.06), 0 24px 50px rgba(0,0,0,.34);
+}
+.card h2{font-size:17px; font-weight:700; letter-spacing:.02em; margin-bottom:14px;}
+.steps{list-style:none; display:grid; gap:12px;}
+.steps li{display:flex; align-items:center; gap:12px; font-size:15px;}
+.num{flex:0 0 auto; width:28px; height:28px; border-radius:50%; display:grid; place-items:center;
+font-size:14px; font-weight:700; color:#fff;
+background:linear-gradient(145deg,rgba(255,255,255,.32),rgba(255,255,255,.08));
+border:1px solid rgba(255,255,255,.35);
+box-shadow:inset 0 1px 0 rgba(255,255,255,.5), 0 6px 16px rgba(0,0,0,.25);}
+.copy-btn{
+display:flex; align-items:center; justify-content:center; gap:9px; width:100%;
+padding:16px 20px; border-radius:999px; cursor:pointer;
+font-family:inherit; font-size:16px; font-weight:700; letter-spacing:.04em; color:#fff;
+background:linear-gradient(145deg,rgba(255,105,135,.85),rgba(214,31,69,.82) 52%,rgba(255,149,64,.8));
+border:1px solid rgba(255,255,255,.42);
+-webkit-backdrop-filter:blur(18px) saturate(180%); backdrop-filter:blur(18px) saturate(180%);
+box-shadow:inset 0 1px 0 rgba(255,255,255,.55), inset 0 -8px 18px rgba(120,0,30,.28), 0 16px 36px rgba(214,31,69,.34);
+transition:transform 150ms ease-out, opacity 150ms ease-out;
+}
+.copy-btn:not(:disabled):active{transform:scale(.96);}
+@media (hover:hover){.copy-btn:hover{opacity:.92;}}
+.copy-btn svg{width:19px; height:19px; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round;}
+.copied-msg{text-align:center; color:#ffd9a0; font-size:14px; font-weight:600; height:24px; margin-top:10px; opacity:0; transition:opacity 300ms cubic-bezier(.2,0,0,1);}
+.copied-msg.show{opacity:1;}
+.prompt-box{
+margin-top:6px; border-radius:20px; padding:18px;
+background:rgba(8,6,18,.42); border:1px solid rgba(255,255,255,.16);
+box-shadow:inset 0 1px 0 rgba(255,255,255,.14), inset 0 0 0 1px rgba(0,0,0,.12);
+font-size:13.5px; line-height:1.8; color:rgba(255,255,255,.94);
+white-space:pre-wrap; word-break:break-word; overflow-wrap:anywhere;
+}
+.note{font-size:12.5px; color:var(--faint); margin-top:14px;}
+footer{text-align:center; color:var(--faint); font-size:12.5px; letter-spacing:.14em; margin-top:30px;}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+<div class="wrap">
+<div class="brand rise"><span>AI LAB Mezi.</span></div>
+<h1 class="rise d1">幻想画廊<span class="sub">- 墨華繚乱 -</span></h1>
+<p class="lead rise d1"><strong>「描かれた世界が、現実に咲き出す。」</strong><br>下のプロンプトをコピーして、<br>ChatGPTに貼るだけで使えます。</p>
+
+<section class="card rise d2">
+<h2>使い方</h2>
+<ol class="steps">
+<li><span class="num">1</span>下の「コピーする」ボタンを押す</li>
+<li><span class="num">2</span>ChatGPTに貼る</li>
+</ol>
+</section>
+
+<section class="card rise d3">
+<h2>プロンプト本文</h2>
+<button class="copy-btn" id="copyBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span id="copyLabel">プロンプトをコピーする</span></button>
+<p class="copied-msg" id="copiedMsg" role="status">コピーしました</p>
+<div class="prompt-box" id="promptText">A breathtaking trompe-l'œil fantasy artwork, overhead oblique view of a wooden artist's desk, a large cream-colored spiral-bound sketchbook with black metal rings along the left edge, filling almost the entire vertical composition.
+
+Automatically recognize the gender and appearance of the reference subject. Faithfully preserve the subject's facial identity, facial proportions, hairstyle, hair color, gender presentation, body proportions and recognizable features. Never feminize or masculinize the original subject.
+
+An elegant and captivating person emerging three-dimensionally from an intricate pencil illustration, standing gracefully within the sketchbook page, their body facing away and looking back over their shoulder directly at the viewer, one arm naturally lowered alongside their clothing.
+
+An exquisite Japanese gothic-inspired hairstyle arrangement that preserves the original hairstyle, adorned with delicate red spider lilies, subtle golden ornaments and elegant decorative accessories suited to the subject.
+
+A luxurious Japanese gothic ensemble suitable for both men and women, featuring a traditional kimono, a refined obi and an elaborately embroidered flowing haori. Automatically adapt the garment structure and styling to complement the reference subject.
+
+Rich jet-black silk, deep crimson fabric, antique gold embroidery, intricate Japanese botanical patterns, delicate brocade, layered translucent fabrics, elegant wide sleeves, decorative braided cords and ornate metallic embellishments.
+
+The extraordinarily long flowing kimono hem and haori spread gracefully toward the bottom of the sketchbook, creating a dramatic yet elegant silhouette while retaining authentic Japanese garment construction.
+
+Luxurious three-dimensional crimson red spider lilies, delicate white spider lilies and deep burgundy camellias blooming directly from the kimono, gradually increasing in size toward the foreground, delicate curling stamens, scattered petals, slender botanical stems and fine golden ornamental details seamlessly merging with realistic flowers and flowing silk.
+
+The outer edges of the kimono, haori and floral ornamentation gradually dissolve into unfinished botanical pencil sketches on the paper, creating a magical transition from flat pencil drawing into a living three-dimensional sculpture.
+
+A realistically proportioned artist's hand entering from the lower-right foreground, holding a black fine-liner pen, carefully drawing the intricate floral details of the kimono.
+
+A paint-splattered ceramic brush holder in the upper-left corner, a wooden painter's palette with black, crimson and gold pigments at the top, a ceramic vase filled with red spider lilies in the upper-right corner, watercolor tin, squeezed paint tubes, a glass jar of crimson-tinted rinse water and a separate botanical spider lily sketch.
+
+Warm golden afternoon sunlight streaming through a wooden window, cinematic chiaroscuro, glowing rim lighting, rich warm shadows, realistic paper texture, delicate skin texture, individual hair strands, luminous silk, intricate golden embroidery, realistic flower petals and luxurious handcrafted details.
+
+Hyper-detailed magical realism, semi-realistic fantasy illustration fused with photorealistic textures, masterful optical illusion, mysterious Japanese gothic elegance, romantic vintage atelier atmosphere, refined composition, exceptional depth, museum-quality artwork, vertical 9:16 composition.
+
+Negative prompt:
+gender swap, altered facial identity, altered hairstyle, Western-style dress, ball gown, wedding dress, Western corset, incorrect kimono construction, sitting pose, kneeling pose, leaning on hands, oversized upper body, flat illustration, anime, cartoon, plastic skin, excessive CGI, distorted face, asymmetrical eyes, malformed hands, extra fingers, unnatural anatomy, excessive skin smoothing, artificial flowers, bulky fabric, muddy colors, cold lighting, flat lighting, excessive bloom, messy composition, blurry details, noise, watermark, logo, text</div>
+<p class="note">参考画像を添付して使うプロンプトです。人物の性別や顔立ちは、添付画像に合わせて自動で読み取られます。</p>
+</section>
+
+<footer>AI LAB Mezi.</footer>
+</div>
+<script>
+(function(){
+var btn=document.getElementById('copyBtn');
+var label=document.getElementById('copyLabel');
+var msg=document.getElementById('copiedMsg');
+var timer=null;
+function done(){
+label.textContent='コピーしました';
+msg.classList.add('show');
+clearTimeout(timer);
+timer=setTimeout(function(){label.textContent='プロンプトをコピーする';msg.classList.remove('show');},2200);
+}
+function fallback(text){
+var ta=document.createElement('textarea');
+ta.value=text; ta.setAttribute('readonly','');
+ta.style.position='fixed'; ta.style.opacity='0';
+document.body.appendChild(ta);
+ta.select(); ta.setSelectionRange(0,text.length);
+try{document.execCommand('copy'); done();}catch(e){}
+document.body.removeChild(ta);
+}
+btn.addEventListener('click',function(){
+var text=document.getElementById('promptText').textContent;
+if(navigator.clipboard && navigator.clipboard.writeText){
+navigator.clipboard.writeText(text).then(done,function(){fallback(text);});
+}else{fallback(text);}
+});
+})();
+</script>
+</body>
+</html>
